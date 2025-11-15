@@ -1,0 +1,3 @@
+*.pem
+vault-pass.txt
+secrets.yml.decrypt

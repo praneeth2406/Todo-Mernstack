@@ -1,0 +1,35 @@
+---
+- name: Deploy Full Stack Todo App
+  hosts: server
+  become: yes
+  tasks:
+
+    - name: Pull backend image
+      docker_image:
+        name: praneeth2406/todo-backend
+        source: pull
+
+    - name: Pull frontend image
+      docker_image:
+        name: praneeth2406/todo-frontend
+        source: pull
+
+    - name: Run backend container
+      docker_container:
+        name: todo-backend
+        image: praneeth2406/todo-backend
+        state: started
+        restart_policy: always
+        ports:
+          - "5000:5000"
+        env:
+          MONGO_URI: "{{ mongo_uri }}"
+
+    - name: Run frontend container
+      docker_container:
+        name: todo-frontend
+        image: praneeth2406/todo-frontend
+        state: started
+        restart_policy: always
+        ports:
+          - "80:80"
